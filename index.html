@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+  <meta charset="utf-8" />
+  <title>Altamont – responsive</title>
+  <style>
+    :root{
+      /* base blade size: 200px out of 1920px = 10.4167% */
+      --blade-base: 10.4167%;
+    }
+
+    body{margin:0; display:grid; place-items:center; min-height:100vh; background:#000;}
+    .scene{
+      position:relative;
+      width:min(100vw, 100%);
+      aspect-ratio: 1920 / 1080;         /* lock to photo’s ratio */
+      background:url("altamont-pass.jpg") center/cover no-repeat;
+      /* If you want zero cropping ever, swap to: background-size: contain; background-color:#87c6ff; */
+    }
+
+    .spinner{
+      position:absolute;
+      left:var(--x);
+      top:var(--y);
+      width:calc(var(--blade-base) * var(--size, 1));
+      aspect-ratio:1/1;
+      background:url("blades.png") center/contain no-repeat;
+      transform:translate(-50%, -50%);   /* use center point */
+      animation:spin 1s linear infinite;
+      animation-delay: var(--delay);
+      will-change:transform;
+    }
+    @keyframes spin { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+    /* Cloud styles - using turbulence displacement technique */
+    .clouds {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.8;
+    }
+
+    .cloud {
+      position: absolute;
+      width: 300px;
+      height: 150px;
+      border-radius: 50%;
+      filter: url(#cloud-filter);
+      animation: drift linear infinite;
+      opacity: 0.8;
+      will-change: transform;
+    }
+
+    /* Individual cloud positioning and timing - right to left */
+    .cloud:nth-child(1) {
+      top: 8%;
+      right: -300px;
+      box-shadow: 250px 150px 40px 0px rgba(255, 255, 255, 0.9);
+      animation-duration: 120s;
+      animation-delay: 0s;
+    }
+
+    .cloud:nth-child(2) {
+      top: 18%;
+      right: -400px;
+      box-shadow: 320px 180px 60px 0px rgba(255, 255, 255, 0.85);
+      animation-duration: 180s;
+      animation-delay: -40s;
+    }
+
+    .cloud:nth-child(3) {
+      top: 12%;
+      right: -250px;
+      box-shadow: 200px 130px 35px 0px rgba(255, 255, 255, 0.9);
+      animation-duration: 150s;
+      animation-delay: -80s;
+    }
+
+    .cloud:nth-child(4) {
+      top: 25%;
+      right: -350px;
+      box-shadow: 280px 160px 50px 0px rgba(255, 255, 255, 0.88);
+      animation-duration: 200s;
+      animation-delay: -120s;
+    }
+
+    .cloud:nth-child(5) {
+      top: 5%;
+      right: -280px;
+      box-shadow: 220px 140px 38px 0px rgba(255, 255, 255, 0.92);
+      animation-duration: 140s;
+      animation-delay: -60s;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(calc(-100vw - 600px));
+      }
+    }
+
+    /* Optional: respect reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .spinner{ animation:none; }
+      .cloud { animation:none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG filter for fluffy cloud effect -->
+  <svg width="0" height="0">
+    <filter id="cloud-filter">
+      <feTurbulence type="fractalNoise" baseFrequency=".01" numOctaves="10" />
+      <feDisplacementMap in="SourceGraphic" scale="180" />
+    </filter>
+  </svg>
+
+  <main class="scene">
+    <!-- Clouds layer -->
+    <div class="clouds">
+      <div class="cloud"></div>
+      <div class="cloud"></div>
+      <div class="cloud"></div>
+      <div class="cloud"></div>
+      <div class="cloud"></div>
+    </div>
+
+    <!-- Wind turbines -->
+    <div class="spinner" style="--x: 14.7125%;--y: 82.2333%;--size:0.7;--delay:0.1s;"></div>  <!-- tower 1 -->
+    <div class="spinner" style="--x: 54.0396%;--y:65.8333%;--size: 1.3;--delay:0.4s;"></div>    <!-- tower 2 -->
+    <div class="spinner" style="--x: 76.5438%;--y:70.7407%;--size:0.7;--delay:0.5s;"></div>  <!-- tower 3 -->
+    <div class="spinner" style="--x: 84.7604%;--y:77.2222%;--size: 0.3;--delay:1.4s;"></div>  <!-- tower 4 -->
+  </main>
+</body>
+</html>
